@@ -12,10 +12,14 @@
         <WrapPanel Grid.Row="0" Margin="5">
             <TextBlock Text="Пользователь:" VerticalAlignment="Center" Margin="5"/>
             <ComboBox x:Name="CmbUser" Width="200" SelectionChanged="UpdateChart"/>
+
             <TextBlock Text="Тип:" VerticalAlignment="Center" Margin="15,5,5,5"/>
             <ComboBox x:Name="CmbType" Width="150" SelectionChanged="UpdateChart"/>
-            <Button Content="Экспорт в Word" Click="BtnWord_Click" Background="#2196F3" Margin="5"/>
-            <Button Content="Экспорт в Excel" Click="BtnExcel_Click" Background="#4CAF50" Margin="5"/>
+
+            <Button x:Name="BtnWord" Content="Экспорт в Word" 
+                    Click="BtnWord_Click" Background="#2196F3" Margin="15,0,5,0"/>
+            <Button x:Name="BtnExcel" Content="Экспорт в Excel" 
+                    Click="BtnExcel_Click" Background="#4CAF50" Margin="5,0,0,0"/>
         </WrapPanel>
 
         <wf:WindowsFormsHost x:Name="WfhChart" Grid.Row="1" Margin="5"/>

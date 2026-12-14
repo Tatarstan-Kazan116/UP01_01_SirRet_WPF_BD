@@ -89,7 +89,9 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Payment_Category">
-          <End Role="Category" Type="Self.Category" Multiplicity="1" />
+          <End Role="Category" Type="Self.Category" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="Payment" Type="Self.Payment" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Category">
@@ -101,7 +103,9 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Payment_Employee">
-          <End Role="Employee" Type="Self.Employee" Multiplicity="1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="Payment" Type="Self.Payment" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Employee">
@@ -113,7 +117,9 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Payment_User">
-          <End Role="User" Type="Self.User" Multiplicity="1" />
+          <End Role="User" Type="Self.User" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="Payment" Type="Self.Payment" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="User">
@@ -246,7 +252,9 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Payment_Category">
-          <End Role="Category" Type="Self.Category" Multiplicity="1" />
+          <End Role="Category" Type="Self.Category" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="Payment" Type="Self.Payment" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Category">
@@ -258,7 +266,9 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Payment_Employee">
-          <End Role="Employee" Type="Self.Employee" Multiplicity="1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="Payment" Type="Self.Payment" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Employee">
@@ -270,7 +280,9 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Payment_User">
-          <End Role="User" Type="Self.User" Multiplicity="1" />
+          <End Role="User" Type="Self.User" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="Payment" Type="Self.Payment" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="User">
@@ -281,7 +293,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="UP01_CarServiceEntities1" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="UP01_CarServiceEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Car" EntityType="Self.Car" />
           <EntitySet Name="Category" EntityType="Self.Category" />
           <EntitySet Name="Client" EntityType="Self.Client" />
@@ -311,7 +323,7 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Хранилище UP01_CarServiceModelContainer" CdmEntityContainer="UP01_CarServiceEntities1">
+        <EntityContainerMapping StorageEntityContainer="Хранилище UP01_CarServiceModelContainer" CdmEntityContainer="UP01_CarServiceEntities">
           <EntitySetMapping Name="Car">
             <EntityTypeMapping TypeName="UP01_CarServiceModel.Car">
               <MappingFragment StoreEntitySet="Car">

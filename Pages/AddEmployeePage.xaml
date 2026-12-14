@@ -2,11 +2,11 @@
     <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Width="400">
         <StackPanel>
             <TextBlock Text="ФИО"/>
-            <TextBox x:Name="TbFIO" Text="{Binding FIO}"/>
+            <TextBox x:Name="TbFIO" Text="{Binding FIO, Mode=OneWay}"/>
             <TextBlock Text="Должность"/>
-            <TextBox x:Name="TbPosition" Text="{Binding Position}"/>
+            <TextBox x:Name="TbPosition" Text="{Binding Position, Mode=OneWay}"/>
             <TextBlock Text="Зарплата"/>
-            <TextBox x:Name="TbSalary" Text="{Binding Salary}"/>
+            <TextBox x:Name="TbSalary" Text="{Binding Salary, Mode=OneWay}"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
                 <Button Content="Сохранить" Click="BtnSave_Click"/>
                 <Button Content="Отмена" Click="BtnCancel_Click"/>

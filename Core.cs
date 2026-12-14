@@ -9,7 +9,7 @@ namespace UP01
 {
     public class Core
     {
-        public static UP01_CarServiceEntities1 Context = new UP01_CarServiceEntities1();
+        public static UP01_CarServiceEntities Context = new UP01_CarServiceEntities();
 
         // Метод хеширования
         public static string GetHash(string password)

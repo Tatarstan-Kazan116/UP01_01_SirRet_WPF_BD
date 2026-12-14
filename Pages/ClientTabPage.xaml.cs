@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -48,35 +49,28 @@ namespace UP01.Pages
 
         private void BtnDelete_Click(object sender, RoutedEventArgs e)
         {
-            // Проверяем, что выбрана только одна запись
-            if (DgClients.SelectedItems.Count > 1)
+            if (DgClients.SelectedItem is Client selected)
             {
-                MessageBox.Show("Можно удалять только по одному пользователю за раз!");
-                return;
-            }
-
-            if (DgClients.SelectedItem is User selected)
-            {
-                // Проверяем, есть ли связанные платежи
-                var relatedPayments = Core.Context.Payment.Where(p => p.UserID == selected.ID).ToList();
-
-                if (relatedPayments.Count > 0)
+                if (MessageBox.Show($"Удалить клиента {selected.FIO}?",
+                    "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question)
+                    == MessageBoxResult.Yes)
                 {
-                    MessageBox.Show($"Нельзя удалить пользователя {selected.FIO}! У него есть {relatedPayments.Count} связанных заказ-нарядов. Сначала удалите или измените эти записи.");
-                    return;
-                }
-
-                if (MessageBox.Show($"Удалить пользователя {selected.FIO}?", "Подтверждение", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
-                {
-                    Core.Context.User.Remove(selected);
-                    Core.Context.SaveChanges();
-                    UpdateData();
-                    MessageBox.Show("Пользователь удалён!");
+                    try
+                    {
+                        Core.Context.Client.Remove(selected);
+                        Core.Context.SaveChanges();
+                        UpdateData();
+                        MessageBox.Show("Клиент удалён!");
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Ошибка удаления: " + ex.Message);
+                    }
                 }
             }
             else
             {
-                MessageBox.Show("Выберите пользователя для удаления!");
+                MessageBox.Show("Выберите клиента для удаления!");
             }
         }
 
