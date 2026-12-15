@@ -54,16 +54,16 @@ namespace UP01.Pages
             // 5. Лимит по нулям — считаем ТОЛЬКО целую часть
             long intPart = (long)salary;
             int zeroCount = intPart.ToString().Count(c => c == '0');
-            if (zeroCount > 6)
+            if (zeroCount > 5)
             {
-                MessageBox.Show("Слишком много нулей в зарплате! Максимум 6 нулей.");
+                MessageBox.Show("Слишком много нулей в зарплате! Максимум 5 нулей.");
                 return;
             }
 
             // 6. Верхняя граница
-            if (salary > 9999999.99m)
+            if (salary > 999999.99m)
             {
-                MessageBox.Show("Зарплата не может превышать 9 999 999.99!");
+                MessageBox.Show("Зарплата не может превышать 999 999.99!");
                 return;
             }
 
