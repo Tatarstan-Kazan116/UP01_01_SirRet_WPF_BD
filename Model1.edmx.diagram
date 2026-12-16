@@ -16,6 +16,8 @@
         <AssociationConnector Association="UP01_CarServiceModel.FK_Payment_Category" ManuallyRouted="false" />
         <AssociationConnector Association="UP01_CarServiceModel.FK_Payment_Employee" ManuallyRouted="false" />
         <AssociationConnector Association="UP01_CarServiceModel.FK_Payment_User" ManuallyRouted="false" />
+        <AssociationConnector Association="UP01_CarServiceModel.FK_Payment_Client" />
+        <AssociationConnector Association="UP01_CarServiceModel.FK_Payment_Car" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

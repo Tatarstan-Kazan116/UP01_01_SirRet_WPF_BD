@@ -34,6 +34,7 @@
                 <DataGridTextColumn Header="Категория" Binding="{Binding Category.Name}" Width="150"/>
                 <DataGridTextColumn Header="Пользователь" Binding="{Binding User.FIO}" Width="150"/>
                 <DataGridTextColumn Header="Сотрудник" Binding="{Binding Employee.FIO}" Width="150"/>
+                <DataGridTextColumn Header="Клиент" Binding="{Binding Client.FIO}" Width="150"/>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>

@@ -14,6 +14,12 @@ namespace UP01
     
     public partial class Car
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Car()
+        {
+            this.Payment = new HashSet<Payment>();
+        }
+    
         public int ID { get; set; }
         public int ClientID { get; set; }
         public string Brand { get; set; }
@@ -21,5 +27,7 @@ namespace UP01
         public string LicensePlate { get; set; }
     
         public virtual Client Client { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Payment> Payment { get; set; }
     }
 }

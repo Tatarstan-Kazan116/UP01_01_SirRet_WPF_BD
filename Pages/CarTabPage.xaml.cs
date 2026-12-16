@@ -51,6 +51,21 @@ namespace UP01.Pages
         {
             if (DgCars.SelectedItem is Car selected)
             {
+                // Проверяем связанные заказ-наряды (если есть CarID в Payment)
+                var relatedPayments = Core.Context.Payment
+                    .Where(p => p.CarID == selected.ID)
+                    .ToList();
+
+                if (relatedPayments.Count > 0)
+                {
+                    MessageBox.Show(
+                        $"Нельзя удалить автомобиль {selected.Brand} {selected.Model}!\n\n" +
+                        $"У него есть {relatedPayments.Count} связанных заказ-нарядов.\n" +
+                        $"Сначала удалите или переназначьте эти записи.",
+                        "Ошибка удаления", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
                 if (MessageBox.Show($"Удалить автомобиль {selected.Brand} {selected.Model}?",
                     "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question)
                     == MessageBoxResult.Yes)

@@ -13,99 +13,111 @@ namespace UP01.Pages
         {
             InitializeComponent();
             _item = item ?? new Payment();
-
-            // Загружаем данные в ComboBox
             LoadComboBoxData();
 
-            // Если редактируем существующий заказ-наряд — заполняем поля
             if (_item.ID != 0)
-            {
                 FillFields();
-            }
             else
-            {
-                // Новый заказ-наряд — устанавливаем текущую дату
                 DpDate.SelectedDate = DateTime.Now;
-            }
         }
 
         private void LoadComboBoxData()
         {
-            // Загружаем пользователей
-            var users = Core.Context.User.ToList();
-            CbUser.ItemsSource = users;
+            // Пользователи (менеджеры)
+            CbUser.ItemsSource = Core.Context.User.ToList();
             CbUser.DisplayMemberPath = "FIO";
 
-            // Загружаем категории
-            var categories = Core.Context.Category.ToList();
-            CbCategory.ItemsSource = categories;
+            // Категории
+            CbCategory.ItemsSource = Core.Context.Category.ToList();
             CbCategory.DisplayMemberPath = "Name";
 
-            // Загружаем сотрудников
-            var employees = Core.Context.Employee.ToList();
-            CbEmployee.ItemsSource = employees;
+            // Сотрудники (механики)
+            CbEmployee.ItemsSource = Core.Context.Employee.ToList();
             CbEmployee.DisplayMemberPath = "FIO";
+
+            // Клиенты
+            CbClient.ItemsSource = Core.Context.Client.ToList();
+            CbClient.DisplayMemberPath = "FIO";
+        }
+
+        // КАСКАДНЫЙ выбор: при смене клиента обновляем список авто
+        private void CbClient_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (CbClient.SelectedItem is Client client)
+            {
+                CbCar.ItemsSource = Core.Context.Car
+                    .Where(c => c.ClientID == client.ID)
+                    .ToList();
+                CbCar.DisplayMemberPath = "Brand";  // или "LicensePlate"
+                CbCar.SelectedIndex = CbCar.Items.Count > 0 ? 0 : -1;
+            }
+            else
+            {
+                CbCar.ItemsSource = null;
+            }
         }
 
         private void FillFields()
         {
-            // Заполняем поля данными из _item
             DpDate.SelectedDate = _item.Date;
             TbName.Text = _item.Name;
             TbNum.Text = _item.Num.ToString();
             TbPrice.Text = _item.Price.ToString();
 
-            // Выбираем текущие значения в ComboBox
-            if (_item.UserID > 0)
-            {
-                CbUser.SelectedItem = Core.Context.User.FirstOrDefault(u => u.ID == _item.UserID);
-            }
+            CbUser.SelectedItem = Core.Context.User.FirstOrDefault(u => u.ID == _item.UserID);
+            CbCategory.SelectedItem = Core.Context.Category.FirstOrDefault(c => c.ID == _item.CategoryID);
+            CbEmployee.SelectedItem = Core.Context.Employee.FirstOrDefault(e => e.ID == _item.EmployeeID);
 
-            if (_item.CategoryID > 0)
+            if (_item.ClientID > 0)
             {
-                CbCategory.SelectedItem = Core.Context.Category.FirstOrDefault(c => c.ID == _item.CategoryID);
-            }
-
-            if (_item.EmployeeID > 0)
-            {
-                CbEmployee.SelectedItem = Core.Context.Employee.FirstOrDefault(e => e.ID == _item.EmployeeID);
+                CbClient.SelectedItem = Core.Context.Client.FirstOrDefault(c => c.ID == _item.ClientID);
+                // После выбора клиента CbCar заполнится автоматически через SelectionChanged
+                if (_item.CarID > 0)
+                    CbCar.SelectedItem = Core.Context.Car.FirstOrDefault(c => c.ID == _item.CarID);
             }
         }
 
         private void BtnSave_Click(object sender, RoutedEventArgs e)
         {
-            // 1. Проверка обязательных полей
+            // ===== 1. Валидация даты =====
             if (DpDate.SelectedDate == null)
             {
                 MessageBox.Show("Выберите дату!");
                 return;
             }
 
-            if (CbUser.SelectedItem is not User user)
+            // ===== 2. Валидация менеджера (User) =====
+            User user = CbUser.SelectedItem as User;
+            if (user == null)
             {
-                MessageBox.Show("Выберите клиента!");
+                MessageBox.Show("Выберите менеджера!");
                 return;
             }
 
-            if (CbCategory.SelectedItem is not Category category)
+            // ===== 3. Валидация категории =====
+            Category category = CbCategory.SelectedItem as Category;
+            if (category == null)
             {
                 MessageBox.Show("Выберите категорию!");
                 return;
             }
 
-            if (CbEmployee.SelectedItem is not Employee employee)
+            // ===== 4. Валидация сотрудника =====
+            Employee employee = CbEmployee.SelectedItem as Employee;
+            if (employee == null)
             {
                 MessageBox.Show("Выберите сотрудника!");
                 return;
             }
 
+            // ===== 5. Валидация названия услуги =====
             if (string.IsNullOrWhiteSpace(TbName.Text))
             {
                 MessageBox.Show("Введите название услуги!");
                 return;
             }
 
-            // 2. Проверка количества
+            // ===== 6. Валидация количества =====
             if (string.IsNullOrWhiteSpace(TbNum.Text))
             {
                 MessageBox.Show("Введите количество!");
@@ -124,7 +136,7 @@ namespace UP01.Pages
                 return;
             }
 
-            // 3. Проверка цены
+            // ===== 7. Валидация цены =====
             if (string.IsNullOrWhiteSpace(TbPrice.Text))
             {
                 MessageBox.Show("Введите цену!");
@@ -158,15 +170,34 @@ namespace UP01.Pages
                 return;
             }
 
-            // 4. Присваиваем значения
+            // ===== 8. Валидация клиента =====
+            Client client = CbClient.SelectedItem as Client;
+            if (client == null)
+            {
+                MessageBox.Show("Выберите клиента!");
+                return;
+            }
+
+            // ===== 9. Валидация автомобиля =====
+            Car car = CbCar.SelectedItem as Car;
+            if (car == null)
+            {
+                MessageBox.Show("Выберите автомобиль клиента!");
+                return;
+            }
+
+            // ===== 10. Присваиваем значения ТОЛЬКО после успешной валидации =====
             _item.Date = DpDate.SelectedDate.Value;
             _item.UserID = user.ID;
             _item.CategoryID = category.ID;
             _item.EmployeeID = employee.ID;
+            _item.ClientID = client.ID;
+            _item.CarID = car.ID;
             _item.Name = TbName.Text;
             _item.Num = num;
             _item.Price = price;
 
+            // ===== 11. Сохранение в БД =====
             try
             {
                 if (_item.ID == 0)
@@ -174,7 +205,7 @@ namespace UP01.Pages
 
                 Core.Context.SaveChanges();
                 MessageBox.Show("Сохранено!");
-                NavigationService.GoBack();
+                NavigationService?.GoBack();
             }
             catch (Exception ex)
             {

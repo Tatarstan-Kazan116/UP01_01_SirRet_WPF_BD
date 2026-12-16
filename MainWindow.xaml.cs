@@ -7,6 +7,7 @@ namespace UP01
 {
     public partial class MainWindow : Window
     {
+
         private bool isDark = false;
         public MainWindow() { InitializeComponent(); MainFrame.Navigate(new AuthPage()); TxtPageTitle.Text = "Авторизация"; MainFrame.Navigated += (s, e) => { if (MainFrame.Content is Page p) TxtPageTitle.Text = p.Title ?? "Автосервис"; }; }
         private void Window_Loaded(object sender, RoutedEventArgs e) { var t = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) }; t.Tick += (o, a) => DateTimeNow.Text = DateTime.Now.ToString("dd.MM.yyyy HH:mm:ss"); t.Start(); }

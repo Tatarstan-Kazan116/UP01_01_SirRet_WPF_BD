@@ -51,7 +51,22 @@ namespace UP01.Pages
         {
             if (DgCategories.SelectedItem is Category selected)
             {
-                if (MessageBox.Show($"Удалить категорию {selected.Name}?",
+                // Проверяем связанные заказ-наряды
+                var relatedPayments = Core.Context.Payment
+                    .Where(p => p.CategoryID == selected.ID)
+                    .ToList();
+
+                if (relatedPayments.Count > 0)
+                {
+                    MessageBox.Show(
+                        $"Нельзя удалить категорию \"{selected.Name}\"!\n\n" +
+                        $"В ней есть {relatedPayments.Count} связанных заказ-нарядов.\n" +
+                        $"Сначала удалите или переназначьте эти записи.",
+                        "Ошибка удаления", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                if (MessageBox.Show($"Удалить категорию \"{selected.Name}\"?",
                     "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question)
                     == MessageBoxResult.Yes)
                 {

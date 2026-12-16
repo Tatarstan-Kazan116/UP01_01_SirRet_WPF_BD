@@ -55,6 +55,21 @@ namespace UP01.Pages
         {
             if (DgUsers.SelectedItem is User selected)
             {
+                // Проверяем связанные заказ-наряды
+                var relatedPayments = Core.Context.Payment
+                    .Where(p => p.UserID == selected.ID)
+                    .ToList();
+
+                if (relatedPayments.Count > 0)
+                {
+                    MessageBox.Show(
+                        $"Нельзя удалить пользователя {selected.FIO}!\n\n" +
+                        $"У него есть {relatedPayments.Count} связанных заказ-нарядов.\n" +
+                        $"Сначала удалите или переназначьте эти записи.",
+                        "Ошибка удаления", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
                 if (MessageBox.Show($"Удалить пользователя {selected.FIO}?",
                     "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question)
                     == MessageBoxResult.Yes)

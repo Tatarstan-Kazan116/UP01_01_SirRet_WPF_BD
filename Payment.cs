@@ -22,9 +22,13 @@ namespace UP01
         public string Name { get; set; }
         public int Num { get; set; }
         public decimal Price { get; set; }
+        public int ClientID { get; set; }
+        public Nullable<int> CarID { get; set; }
     
         public virtual Category Category { get; set; }
         public virtual Employee Employee { get; set; }
         public virtual User User { get; set; }
+        public virtual Client Client { get; set; }
+        public virtual Car Car { get; set; }
     }
 }

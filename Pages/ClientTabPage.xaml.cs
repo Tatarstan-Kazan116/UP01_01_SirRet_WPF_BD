@@ -51,6 +51,21 @@ namespace UP01.Pages
         {
             if (DgClients.SelectedItem is Client selected)
             {
+                // Проверяем связанные автомобили
+                var relatedCars = Core.Context.Car
+                    .Where(c => c.ClientID == selected.ID)
+                    .ToList();
+
+                if (relatedCars.Count > 0)
+                {
+                    MessageBox.Show(
+                        $"Нельзя удалить клиента {selected.FIO}!\n\n" +
+                        $"У него зарегистрировано {relatedCars.Count} автомобилей.\n" +
+                        $"Сначала удалите или переназначьте автомобили.",
+                        "Ошибка удаления", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
                 if (MessageBox.Show($"Удалить клиента {selected.FIO}?",
                     "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question)
                     == MessageBoxResult.Yes)
